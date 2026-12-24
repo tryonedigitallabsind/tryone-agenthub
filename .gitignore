@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/
+.env
+node_modules/
+frontend/dist/
+e2e/test-results/
+e2e/playwright-report/
+*.sqlite3
+*.log

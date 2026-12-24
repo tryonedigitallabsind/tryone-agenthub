@@ -1,0 +1,19 @@
+services:
+  agenthub:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # reachable from this computer only
+    environment:
+      AGENTHUB_ALLOWED_HOSTS: ${AGENTHUB_ALLOWED_HOSTS:-localhost,127.0.0.1,::1}
+      AGENTHUB_COOKIE_SECURE: ${AGENTHUB_COOKIE_SECURE:-false}
+      AGENTHUB_ALLOW_REGISTRATION: ${AGENTHUB_ALLOW_REGISTRATION:-false}
+      AGENTHUB_WORKERS: ${AGENTHUB_WORKERS:-2}
+      AGENTHUB_OLLAMA_URL: ${AGENTHUB_OLLAMA_URL:-http://host.docker.internal:11434}
+      AGENTHUB_ALLOWED_PRIVATE_HOSTS: ${AGENTHUB_ALLOWED_PRIVATE_HOSTS:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - data:/data
+    restart: unless-stopped
+volumes:
+  data:

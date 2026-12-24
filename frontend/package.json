@@ -1,0 +1,8 @@
+{
+  "name": "tryone-agenthub-ui",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "test": "vitest run", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@xyflow/react": "^12", "react": "^19", "react-dom": "^19" },
+  "devDependencies": { "@types/react": "^19", "@types/react-dom": "^19", "@vitejs/plugin-react": "^6", "typescript": "^5", "vite": "^8", "vitest": "^5" }
+}
